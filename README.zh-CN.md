@@ -50,6 +50,8 @@ dotnet build .\\src\\1-PresentationLayer\\CommonWpf.Client\\CommonWpf.Client.csp
 
 客户端项目会将 `appsettings.json` 和 `appsettings.Development.json` 作为输出文件。请将不同运行环境对应的配置放在相应文件中。
 
-## .NET 版本升级说明
+## .NET 与依赖版本
 
-当前项目目标框架为 .NET 10。本次目标框架迁移保留了现有 NuGet 包版本；NuGet 包升级以及运行时、构建兼容性应另行验证。
+仓库目标框架为 .NET 10。所有直接 NuGet 依赖均已更新到兼容 .NET 10 的最新稳定版本。对于当前主版本面向 .NET 11 的包，保留在兼容 .NET 10 的最新版本系列。
+
+依赖升级后，请在 Windows 环境中执行 `dotnet restore` 和 `dotnet build`。同时应结合应用程序的 XAML、运行行为和日志配置，对 UI 框架及日志组件的主版本升级进行验证。
