@@ -43,13 +43,15 @@ dotnet build
 To build the WPF application project directly:
 
 ```powershell
-dotnet build .\src\1-PresentationLayer\CommonWpf.Client\CommonWpf.Client.csproj
+dotnet build .\\src\\1-PresentationLayer\\CommonWpf.Client\\CommonWpf.Client.csproj
 ```
 
 ## Configuration
 
 The client project includes `appsettings.json` and `appsettings.Development.json` as output files. Keep environment-specific settings in the corresponding configuration file.
 
-## .NET upgrade
+## .NET and dependency versions
 
-The project targets .NET 10. Existing NuGet package versions have been retained during the target-framework migration; package upgrades and runtime/build compatibility should be validated separately.
+The repository targets .NET 10. Direct NuGet dependencies have been updated to the latest stable versions compatible with .NET 10. Packages whose current major version targets .NET 11 remain on the latest compatible .NET 10 release line.
+
+Run `dotnet restore` and `dotnet build` on Windows after updating dependencies. UI framework and logging package major-version changes should also be verified against the application's XAML, runtime behavior, and logging configuration.
